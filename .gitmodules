@@ -1,0 +1,6 @@
+[submodule "thirdparty/libp2p"]
+	path = submodules/libp2p
+	url = https://github.com/sekrit-twc/libp2p.git
+[submodule "thirdparty/vapoursynth"]
+	path = submodules/vapoursynth
+	url = https://github.com/vapoursynth/vapoursynth.git

@@ -19,18 +19,18 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\src\libp2p\p2p_api.cpp" />
-    <ClCompile Include="..\src\libp2p\simd\cpuinfo_x86.cpp" />
-    <ClCompile Include="..\src\libp2p\simd\p2p_simd.cpp" />
-    <ClCompile Include="..\src\libp2p\simd\p2p_sse41.cpp" />
-    <ClCompile Include="..\src\libp2p\v210.cpp" />
+    <ClCompile Include="..\submodules\libp2p\p2p_api.cpp" />
+    <ClCompile Include="..\submodules\libp2p\simd\cpuinfo_x86.cpp" />
+    <ClCompile Include="..\submodules\libp2p\simd\p2p_simd.cpp" />
+    <ClCompile Include="..\submodules\libp2p\simd\p2p_sse41.cpp" />
+    <ClCompile Include="..\submodules\libp2p\v210.cpp" />
     <ClCompile Include="..\src\vs_plugin.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\src\libp2p\p2p.h" />
-    <ClInclude Include="..\src\libp2p\p2p_api.h" />
-    <ClInclude Include="..\src\libp2p\simd\cpuinfo_x86.h" />
-    <ClInclude Include="..\src\libp2p\simd\p2p_simd.h" />
+    <ClInclude Include="..\submodules\libp2p\p2p.h" />
+    <ClInclude Include="..\submodules\libp2p\p2p_api.h" />
+    <ClInclude Include="..\submodules\libp2p\simd\cpuinfo_x86.h" />
+    <ClInclude Include="..\submodules\libp2p\simd\p2p_simd.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>
@@ -85,19 +85,19 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
-    <IncludePath>$(IncludePath);C:\Program Files\VapourSynth\sdk\include\vapoursynth;..\src</IncludePath>
+    <IncludePath>$(IncludePath);..\submodules\vapoursynth\include;..\submodules\libp2p;..\src</IncludePath>
     <LinkIncremental>true</LinkIncremental>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
-    <IncludePath>$(IncludePath);C:\Program Files\VapourSynth\sdk\include\vapoursynth;..\src</IncludePath>
+    <IncludePath>$(IncludePath);..\submodules\vapoursynth\include;..\submodules\libp2p;..\src</IncludePath>
     <LinkIncremental>false</LinkIncremental>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(IncludePath);C:\Program Files\VapourSynth\sdk\include\vapoursynth;..\src</IncludePath>
+    <IncludePath>$(IncludePath);..\submodules\vapoursynth\include;..\submodules\libp2p;..\src</IncludePath>
     <LinkIncremental>true</LinkIncremental>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>$(IncludePath);C:\Program Files\VapourSynth\sdk\include\vapoursynth;..\src</IncludePath>
+    <IncludePath>$(IncludePath);..\submodules\vapoursynth\include;..\submodules\libp2p;..\src</IncludePath>
     <LinkIncremental>false</LinkIncremental>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
