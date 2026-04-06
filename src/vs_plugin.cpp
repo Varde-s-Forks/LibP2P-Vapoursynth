@@ -9,6 +9,7 @@ typedef struct {
     VSNode* node;
     p2p_packing p2p_output_format;
     uint32_t src_format;
+    int width;
 } PackP2PData;
 
 typedef struct {
@@ -29,7 +30,7 @@ static const VSFrame* VS_CC packGetFrame(int n, int activationReason, void* inst
 
         p2p_buffer_param p = {};
         p.packing = d->p2p_output_format;
-        p.width = d->vi.width;
+        p.width = d->width;
         p.height = d->vi.height;
         p.dst[0] = vsapi->getWritePtr(dst, 0);
         p.dst_stride[0] = vsapi->getStride(dst, 0);
@@ -55,7 +56,7 @@ static const VSFrame* VS_CC packGetFrame(int n, int activationReason, void* inst
 static void VS_CC packFree(void* instanceData, VSCore* core, const VSAPI* vsapi) {
     PackP2PData* d = reinterpret_cast<PackP2PData*>(instanceData);
     vsapi->freeNode(d->node);
-    free(d);
+    delete d;
 }
 
 static void VS_CC packCreate(const VSMap* in, VSMap* out, void* userData, VSCore* core, const VSAPI* vsapi) {
@@ -83,6 +84,7 @@ static void VS_CC packCreate(const VSMap* in, VSMap* out, void* userData, VSCore
     }
 
     d->vi = *vi;
+    d->width = d->vi.width;
     vsapi->getVideoFormatByID(&d->vi.format, pfGray32, core);
 
     if (d->src_format == pfRGB48) {
@@ -129,7 +131,7 @@ static const VSFrame* VS_CC unpackGetFrame(int n, int activationReason, void* in
 static void VS_CC unpackFree(void* instanceData, VSCore* core, const VSAPI* vsapi) {
     UnpackP2PData* d = reinterpret_cast<UnpackP2PData*>(instanceData);
     vsapi->freeNode(d->node);
-    free(d);
+    delete d;
 }
 
 static void VS_CC unpackCreate(const VSMap* in, VSMap* out, void* userData, VSCore* core, const VSAPI* vsapi) {
